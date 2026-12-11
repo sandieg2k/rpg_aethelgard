@@ -1,0 +1,7 @@
+{
+  "name": "rpg_aethelgard",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

@@ -1,0 +1,779 @@
+<ion-header class="sheet-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button autoHide="false" aria-label="Abrir menu de navegação"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      <div class="toolbar-title">
+        <span class="toolbar-eyebrow">FORJA RPG · AETHELGARD</span>
+        <span class="toolbar-name">{{ sheet.firstName }} {{ sheet.lastName }}</span>
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button
+        fill="clear"
+        aria-label="Restaurar ficha inicial"
+        (click)="resetAlertOpen.set(true)"
+      >
+        <ion-icon slot="icon-only" name="refresh-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="sheet-content">
+  <div class="sheet-container">
+    <!-- HERO / IDENTIDADE -->
+    <section class="hero-card">
+      <div class="hero-top">
+        <div class="portrait-frame">
+          <img
+            [src]="sheet.portraitUrl"
+            [alt]="'Retrato de ' + sheet.firstName + ' ' + sheet.lastName"
+          />
+        </div>
+        <div class="hero-identity">
+          <h1>
+            {{ sheet.firstName }}
+            <span class="surname">{{ sheet.lastName }}</span>
+          </h1>
+          <p class="hero-subtitle">{{ sheet.subtitle }}</p>
+          <div class="hero-chips">
+            <ion-chip class="meta-chip">
+              <ion-label>{{ sheet.alignment }}</ion-label>
+            </ion-chip>
+            <ion-chip class="meta-chip gold">
+              <ion-label>{{ sheet.deityName }}</ion-label>
+            </ion-chip>
+            <ion-chip class="meta-chip">
+              <ion-label>{{ sheet.background }}</ion-label>
+            </ion-chip>
+          </div>
+        </div>
+      </div>
+
+      <!-- XP & AÇÕES DE DESCANSO -->
+      <div class="hero-controls">
+        <div class="xp-box">
+          <span class="mini-label">XP</span>
+          <div class="inline-stepper">
+            <button
+              type="button"
+              class="step-btn"
+              aria-label="Diminuir XP"
+              (click)="sheetService.adjustXp(-1)"
+            >
+              <ion-icon name="remove-outline"></ion-icon>
+            </button>
+            <span class="xp-value">{{ state().xp }} / {{ sheet.xpTarget }}</span>
+            <button
+              type="button"
+              class="step-btn"
+              aria-label="Aumentar XP"
+              (click)="sheetService.adjustXp(1)"
+            >
+              <ion-icon name="add-outline"></ion-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="rest-actions">
+          <ion-button
+            size="small"
+            fill="outline"
+            class="rest-btn"
+            [disabled]="state().shortRestUsed"
+            (click)="onShortRest()"
+          >
+            <ion-icon slot="start" name="sunny-outline"></ion-icon>
+            Desc. Curto
+          </ion-button>
+          <ion-button size="small" class="rest-btn long" (click)="onLongRest()">
+            <ion-icon slot="start" name="moon-outline"></ion-icon>
+            Desc. Longo
+          </ion-button>
+        </div>
+      </div>
+
+      <!-- JURAMENTO -->
+      <div class="oath-banner" [class.broken]="state().oathBroken">
+        <div class="oath-text">
+          <span class="oath-title">JURAMENTO</span>
+          <div class="oath-items">
+            @for (oath of sheet.oaths; track oath) {
+              <span>✦ {{ oath }}</span>
+            }
+          </div>
+        </div>
+        @if (state().oathBroken) {
+          <div class="oath-warning">
+            <ion-icon name="warning-outline"></ion-icon>
+            <span>Juramento quebrado: sem preces/bênção e Sanidade máx. -2.</span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- RECURSOS VITAIS (SEMPRE VISÍVEIS) -->
+    <section class="vitals-grid" aria-label="Status vitais">
+      <!-- Pontos de Vida -->
+      <div class="vital-card hp" [class.critical]="state().currentHp === 0">
+        <div class="vital-header">
+          <ion-icon name="heart-outline"></ion-icon>
+          <span>PONTOS DE VIDA</span>
+        </div>
+        <div class="vital-stepper">
+          <button
+            type="button"
+            class="vital-btn"
+            aria-label="Reduzir pontos de vida"
+            (click)="sheetService.adjustHp(-1)"
+          >
+            <ion-icon name="remove-outline"></ion-icon>
+          </button>
+          <div class="vital-number">
+            <strong>{{ state().currentHp }}</strong>
+            <span>/{{ sheet.maxHp }}</span>
+          </div>
+          <button
+            type="button"
+            class="vital-btn"
+            aria-label="Aumentar pontos de vida"
+            (click)="sheetService.adjustHp(1)"
+          >
+            <ion-icon name="add-outline"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mana -->
+      <div class="vital-card mana">
+        <div class="vital-header">
+          <ion-icon name="sparkles-outline"></ion-icon>
+          <span>MANA</span>
+        </div>
+        <div class="vital-stepper">
+          <button
+            type="button"
+            class="vital-btn"
+            aria-label="Reduzir mana"
+            (click)="sheetService.adjustMana(-1)"
+          >
+            <ion-icon name="remove-outline"></ion-icon>
+          </button>
+          <div class="vital-number">
+            <strong>{{ state().currentMana }}</strong>
+            <span>/{{ sheet.maxMana }}</span>
+          </div>
+          <button
+            type="button"
+            class="vital-btn"
+            aria-label="Aumentar mana"
+            (click)="sheetService.adjustMana(1)"
+          >
+            <ion-icon name="add-outline"></ion-icon>
+          </button>
+        </div>
+        <div class="extra-mana-row">
+          <span>Extra (máx. {{ sheet.maxExtraMana }}):</span>
+          <button
+            type="button"
+            class="mini-step-btn"
+            aria-label="Reduzir mana extra"
+            (click)="sheetService.adjustExtraMana(-1)"
+          >
+            −
+          </button>
+          <strong>{{ state().extraMana }}</strong>
+          <button
+            type="button"
+            class="mini-step-btn"
+            aria-label="Aumentar mana extra"
+            (click)="sheetService.adjustExtraMana(1)"
+          >
+            +
+          </button>
+        </div>
+      </div>
+
+      <!-- Sanidade -->
+      <div class="vital-card sanity">
+        <div class="vital-header">
+          <ion-icon name="flame-outline"></ion-icon>
+          <span>SANIDADE</span>
+        </div>
+        <div class="vital-stepper">
+          <button
+            type="button"
+            class="vital-btn"
+            aria-label="Reduzir sanidade"
+            (click)="sheetService.adjustSanity(-1)"
+          >
+            <ion-icon name="remove-outline"></ion-icon>
+          </button>
+          <div class="vital-number">
+            <strong>{{ state().currentSanity }}</strong>
+            <span>/{{ sheetService.maxSanity() }}</span>
+          </div>
+          <button
+            type="button"
+            class="vital-btn"
+            aria-label="Aumentar sanidade"
+            (click)="sheetService.adjustSanity(1)"
+          >
+            <ion-icon name="add-outline"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- Defesa / CD / Movimento -->
+      <div class="vital-card stats-summary">
+        <div class="stat-pill">
+          <span class="stat-pill-label">CA</span>
+          <strong>{{ sheet.armorClass }}</strong>
+          <small>{{ sheet.armorClassSource }}</small>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill-label">CD</span>
+          <strong>{{ sheet.spellDc }}</strong>
+          <small>das preces</small>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill-label">MOV.</span>
+          <strong>{{ sheet.movement }}</strong>
+          <small>{{ sheet.movementUnit }}</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVEGAÇÃO POR ABAS -->
+    <ion-segment
+      [value]="activeTab()"
+      scrollable="true"
+      class="sheet-segment"
+      (ionChange)="onTabChange($event)"
+    >
+      <ion-segment-button value="combate">
+        <ion-icon name="shield-outline"></ion-icon>
+        <ion-label>Combate</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="preces">
+        <ion-icon name="sparkles-outline"></ion-icon>
+        <ion-label>Preces &amp; Fé</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="em-jogo">
+        <ion-icon name="flash-outline"></ion-icon>
+        <ion-label>
+          Em Jogo
+          @if (sheetService.activeConditionsCount() > 0 || state().exhaustion > 0) {
+            <ion-badge color="danger" class="tab-badge">
+              {{ sheetService.activeConditionsCount() + state().exhaustion }}
+            </ion-badge>
+          }
+        </ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="equipamento">
+        <ion-icon name="bag-outline"></ion-icon>
+        <ion-label>Equipamento</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="personagem">
+        <ion-icon name="person-outline"></ion-icon>
+        <ion-label>Personagem</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <!-- ABA 1: COMBATE -->
+    @if (activeTab() === 'combate') {
+      <section class="tab-section">
+        <h2 class="section-heading">✦ Atributos</h2>
+        <div class="attributes-grid">
+          @for (attr of sheet.attributes; track attr.id) {
+            <div class="attr-shield" [class.primary]="attr.isPrimary">
+              <span class="attr-name">{{ attr.name }}</span>
+              <span class="attr-value">{{ attr.value }}</span>
+              <span class="attr-mod">{{ formatModifier(attr.modifier) }}</span>
+              @if (attr.isPrimary) {
+                <span class="primary-tag">PRINCIPAL</span>
+              }
+            </div>
+          }
+        </div>
+
+        <h2 class="section-heading">✦ Armas e Ataques</h2>
+        <div class="weapons-list">
+          @for (weapon of sheet.weapons; track weapon.id) {
+            <ion-card class="sheet-card weapon-card">
+              <ion-card-header>
+                <div class="weapon-header-row">
+                  <div>
+                    <ion-card-title>{{ weapon.name }}</ion-card-title>
+                    <ion-card-subtitle>{{ weapon.category }} · {{ weapon.range }}</ion-card-subtitle>
+                  </div>
+                  <div class="weapon-badges">
+                    <span class="attack-badge">{{ weapon.bonus }}</span>
+                    <span class="damage-badge">{{ weapon.damage }}</span>
+                  </div>
+                </div>
+              </ion-card-header>
+              <ion-card-content>
+                <p class="weapon-notes">{{ weapon.notes }}</p>
+                @if (weapon.ammoKey === 'bolts') {
+                  <div class="ammo-bar">
+                    <span>Virotes disponíveis</span>
+                    <div class="inline-stepper">
+                      <button
+                        type="button"
+                        class="step-btn"
+                        aria-label="Gastar 1 virote"
+                        (click)="sheetService.adjustBolts(-1)"
+                      >
+                        <ion-icon name="remove-outline"></ion-icon>
+                      </button>
+                      <strong>{{ state().bolts }}</strong>
+                      <button
+                        type="button"
+                        class="step-btn"
+                        aria-label="Adicionar 1 virote"
+                        (click)="sheetService.adjustBolts(1)"
+                      >
+                        <ion-icon name="add-outline"></ion-icon>
+                      </button>
+                    </div>
+                  </div>
+                }
+              </ion-card-content>
+            </ion-card>
+          }
+        </div>
+
+        <h2 class="section-heading">✦ Sempre com Você</h2>
+        <ion-card class="sheet-card">
+          <ion-card-content class="traits-list">
+            @for (trait of sheet.alwaysWithYou; track trait.name) {
+              <div class="trait-item">
+                <strong>{{ trait.name }}.</strong> {{ trait.description }}
+              </div>
+            }
+          </ion-card-content>
+        </ion-card>
+      </section>
+    }
+
+    <!-- ABA 2: PRECES & FÉ -->
+    @if (activeTab() === 'preces') {
+      <section class="tab-section">
+        <div class="divine-rule-banner">
+          <p>{{ sheet.divineMagicRule }}</p>
+          <div class="divine-stats">
+            <span>Ataque divino: <strong>{{ sheet.divineAttackBonus }}</strong></span>
+            <span>CD das preces: <strong>{{ sheet.spellDc }}</strong></span>
+            <span>Mana total: <strong>{{ sheetService.totalAvailableMana() }}</strong></span>
+          </div>
+        </div>
+
+        <h2 class="section-heading">✦ Preces</h2>
+        <div class="prayers-grid">
+          @for (prayer of sheet.prayers; track prayer.id) {
+            <ion-card class="sheet-card prayer-card" [class.disabled]="state().oathBroken">
+              <ion-card-header>
+                <div class="prayer-header">
+                  <div>
+                    <ion-card-title>{{ prayer.name }}</ion-card-title>
+                    <ion-card-subtitle>{{ prayer.castingInfo }}</ion-card-subtitle>
+                  </div>
+                  <div class="mana-cost-circle" [attr.aria-label]="'Custo ' + sheetService.getPrayerCost(prayer) + ' de Mana'">
+                    {{ sheetService.getPrayerCost(prayer) }}
+                  </div>
+                </div>
+              </ion-card-header>
+              <ion-card-content>
+                <p class="prayer-effect">{{ prayer.effect }}</p>
+                @if (prayer.scaling) {
+                  <p class="prayer-scaling">{{ prayer.scaling }}</p>
+                }
+
+                <div class="upgrades-box">
+                  <span class="upgrades-title">MELHORIAS · +1 NO CUSTO CADA</span>
+                  @for (upgrade of prayer.upgrades; track upgrade.id) {
+                    <div class="upgrade-row">
+                      <ion-checkbox
+                        labelPlacement="end"
+                        [checked]="!!state().unlockedUpgrades[upgrade.id]"
+                        (ionChange)="sheetService.togglePrayerUpgrade(upgrade.id)"
+                      >
+                        <span class="upgrade-text">
+                          <strong>{{ upgrade.name }}:</strong> {{ upgrade.description }}
+                        </span>
+                      </ion-checkbox>
+                    </div>
+                  }
+                </div>
+
+                <ion-button
+                  expand="block"
+                  size="small"
+                  class="cast-btn"
+                  [disabled]="
+                    state().oathBroken ||
+                    sheetService.totalAvailableMana() < sheetService.getPrayerCost(prayer)
+                  "
+                  (click)="onCastPrayer(prayer)"
+                >
+                  <ion-icon slot="start" name="sparkles-outline"></ion-icon>
+                  Conjurar ({{ sheetService.getPrayerCost(prayer) }} Mana)
+                </ion-button>
+              </ion-card-content>
+            </ion-card>
+          }
+        </div>
+
+        <h2 class="section-heading">✦ {{ sheet.deity.name }}</h2>
+        <ion-card class="sheet-card deity-card">
+          <ion-card-header>
+            <ion-card-title>{{ sheet.deity.name }}</ion-card-title>
+            <ion-card-subtitle>{{ sheet.deity.subtitle }}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <div class="trait-item"><strong>Vínculo:</strong> {{ sheet.deity.bond }}</div>
+            <div class="trait-item"><strong>Bênção menor:</strong> {{ sheet.deity.minorBlessing }}</div>
+            <div class="trait-item"><strong>Sagrados:</strong> {{ sheet.deity.sacredSymbols }}</div>
+
+            <div class="deity-divider"></div>
+            <h3 class="sub-heading">Responsabilidades</h3>
+            <ul class="oath-list">
+              @for (resp of sheet.deity.responsibilities; track resp) {
+                <li>✦ {{ resp }}</li>
+              }
+            </ul>
+
+            <div class="oath-toggle-box" [class.broken]="state().oathBroken">
+              <ion-toggle
+                [checked]="state().oathBroken"
+                (ionChange)="sheetService.toggleOathBroken()"
+              >
+                Quebrou o juramento?
+              </ion-toggle>
+              <p>{{ sheet.deity.oathPenalty }}</p>
+            </div>
+
+            <div class="deity-divider"></div>
+            <h3 class="sub-heading">O que vem depois</h3>
+            @for (power of sheet.deity.futurePowers; track power.level) {
+              <div class="future-power">
+                <span class="level-badge">Nv. {{ power.level }}</span>
+                <div>
+                  <strong>{{ power.name }}</strong> <em>({{ power.kind }}).</em>
+                  {{ power.description }}
+                </div>
+              </div>
+            }
+          </ion-card-content>
+        </ion-card>
+      </section>
+    }
+
+    <!-- ABA 3: EM JOGO -->
+    @if (activeTab() === 'em-jogo') {
+      <section class="tab-section">
+        <ion-card class="sheet-card">
+          <ion-card-header>
+            <ion-card-title>Inspiração</ion-card-title>
+            <ion-card-subtitle>
+              Começa cada sessão com {{ sheet.startingInspiration }} (Determinação). Gaste 1 para
+              rolar de novo um ataque ou teste seu.
+            </ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <div class="inspiration-row">
+              @for (slot of inspirationSlots; track slot) {
+                <button
+                  type="button"
+                  class="inspiration-orb"
+                  [class.filled]="slot <= state().inspiration"
+                  [attr.aria-label]="'Definir inspiração para ' + slot"
+                  (click)="onInspirationClick(slot)"
+                >
+                  <ion-icon [name]="slot <= state().inspiration ? 'star' : 'star-outline'"></ion-icon>
+                </button>
+              }
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-card class="sheet-card">
+          <ion-card-header>
+            <ion-card-title>Exaustão</ion-card-title>
+            <ion-card-subtitle>Ganhe 1 ao cair a 0 PV. Cada descanso longo remove 1.</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <div class="exhaustion-grid">
+              @for (ex of sheet.exhaustionLevels; track ex.level) {
+                <button
+                  type="button"
+                  class="exhaustion-pill"
+                  [class.active]="state().exhaustion >= ex.level"
+                  [class.lethal]="ex.level === 6"
+                  (click)="sheetService.setExhaustion(ex.level)"
+                >
+                  {{ ex.label }}
+                </button>
+              }
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-card class="sheet-card" [class.dying-card]="state().dying">
+          <ion-card-content>
+            <div class="dying-row">
+              <div class="dying-info">
+                <h3>
+                  <ion-icon name="skull-outline"></ion-icon>
+                  Morrendo
+                </h3>
+                <p>{{ sheet.dyingRule }}</p>
+              </div>
+              <ion-toggle
+                color="danger"
+                aria-label="Marcar como morrendo"
+                [checked]="state().dying"
+                (ionChange)="sheetService.toggleDying()"
+              ></ion-toggle>
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-card class="sheet-card">
+          <ion-card-header>
+            <ion-card-title>Condições</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <div class="conditions-grid">
+              @for (cond of sheet.conditionsList; track cond) {
+                <div class="condition-item" [class.active]="!!state().activeConditions[cond]">
+                  <ion-checkbox
+                    labelPlacement="end"
+                    [checked]="!!state().activeConditions[cond]"
+                    (ionChange)="sheetService.toggleCondition(cond)"
+                  >
+                    {{ cond }}
+                  </ion-checkbox>
+                </div>
+              }
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-card class="sheet-card">
+          <ion-card-header>
+            <ion-card-title>Regras de Descanso</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <p class="rule-text">{{ sheet.restRule }}</p>
+          </ion-card-content>
+        </ion-card>
+      </section>
+    }
+
+    <!-- ABA 4: EQUIPAMENTO -->
+    @if (activeTab() === 'equipamento') {
+      <section class="tab-section">
+        <ion-card class="sheet-card gold-card">
+          <ion-card-content>
+            <div class="gold-row">
+              <div>
+                <span class="mini-label">OURO (PO)</span>
+                <p class="gold-hint">Começa com {{ sheet.startingGold }} po</p>
+              </div>
+              <div class="gold-controls">
+                <button
+                  type="button"
+                  class="step-btn"
+                  aria-label="Remover 10 peças de ouro"
+                  (click)="sheetService.adjustGold(-10)"
+                >
+                  -10
+                </button>
+                <button
+                  type="button"
+                  class="step-btn"
+                  aria-label="Remover 1 peça de ouro"
+                  (click)="sheetService.adjustGold(-1)"
+                >
+                  -1
+                </button>
+                <strong class="gold-amount">{{ state().gold }} po</strong>
+                <button
+                  type="button"
+                  class="step-btn"
+                  aria-label="Adicionar 1 peça de ouro"
+                  (click)="sheetService.adjustGold(1)"
+                >
+                  +1
+                </button>
+                <button
+                  type="button"
+                  class="step-btn"
+                  aria-label="Adicionar 10 peças de ouro"
+                  (click)="sheetService.adjustGold(10)"
+                >
+                  +10
+                </button>
+              </div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <h2 class="section-heading">✦ Em uso (sem ocupar carga)</h2>
+        <ion-card class="sheet-card">
+          <ion-card-content class="traits-list">
+            @for (item of sheet.equippedItems; track item.name) {
+              <div class="trait-item">
+                <strong>{{ item.name }}</strong> <em>({{ item.details }})</em>
+              </div>
+            }
+          </ion-card-content>
+        </ion-card>
+
+        <h2 class="section-heading">
+          ✦ Carga: {{ sheetService.usedCarrySlots() }}/{{ sheet.maxCarrySlots }} espaços
+        </h2>
+        <ion-card class="sheet-card">
+          <ion-card-header>
+            <ion-card-subtitle>{{ sheet.carryFormula }}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <div class="inventory-slots">
+              @for (slot of state().inventorySlots; track $index) {
+                <div class="inventory-slot-row">
+                  <span class="slot-index">{{ $index + 1 }}</span>
+                  <ion-input
+                    fill="outline"
+                    [value]="slot"
+                    [placeholder]="'Espaço ' + ($index + 1) + ' livre'"
+                    [aria-label]="'Espaço de carga ' + ($index + 1)"
+                    (ionInput)="onInventorySlotChange($index, $event)"
+                  ></ion-input>
+                </div>
+              }
+            </div>
+            <p class="kit-note"><strong>Kit:</strong> {{ sheet.kitContents }}</p>
+          </ion-card-content>
+        </ion-card>
+
+        <h2 class="section-heading">✦ Saque e Tesouros</h2>
+        <ion-card class="sheet-card">
+          <ion-card-content>
+            <ion-textarea
+              fill="outline"
+              autoGrow="true"
+              rows="4"
+              placeholder="Anote aqui itens encontrados, relíquias, dívidas e saques da sessão..."
+              aria-label="Saque e Tesouros"
+              [value]="state().lootNotes"
+              (ionInput)="onLootNotesChange($event)"
+            ></ion-textarea>
+          </ion-card-content>
+        </ion-card>
+      </section>
+    }
+
+    <!-- ABA 5: PERSONAGEM -->
+    @if (activeTab() === 'personagem') {
+      <section class="tab-section">
+        <ion-card class="sheet-card">
+          <ion-card-header>
+            <ion-card-title>Dados do Personagem</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <div class="char-meta-grid">
+              <div>
+                <span class="mini-label">Antecedente</span>
+                <p><strong>{{ sheet.background }}.</strong> {{ sheet.backgroundBenefit }}</p>
+              </div>
+              <div>
+                <span class="mini-label">Atributo Principal</span>
+                <p><strong>{{ sheet.primaryAttribute }}</strong></p>
+              </div>
+              <div>
+                <span class="mini-label">Idiomas</span>
+                <p>{{ sheet.languages }}</p>
+              </div>
+              <div>
+                <span class="mini-label">Jogador</span>
+                <ion-input
+                  fill="outline"
+                  placeholder="Seu nome"
+                  aria-label="Nome do jogador"
+                  [value]="state().playerName"
+                  (ionInput)="onPlayerNameChange($event)"
+                ></ion-input>
+              </div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-card class="sheet-card">
+          <ion-card-header>
+            <ion-card-title>Traços de Humano</ion-card-title>
+          </ion-card-header>
+          <ion-card-content class="traits-list">
+            @for (trait of sheet.humanTraits; track trait.name) {
+              <div class="trait-item">
+                <strong>{{ trait.name }}.</strong> {{ trait.description }}
+              </div>
+            }
+          </ion-card-content>
+        </ion-card>
+
+        <ion-card class="sheet-card">
+          <ion-card-header>
+            <ion-card-title>Subir de Nível</ion-card-title>
+            <ion-card-subtitle>Ao chegar a {{ sheet.xpTarget }} XP:</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <ol class="level-up-list">
+              @for (step of sheet.levelUpSteps; track step) {
+                <li>{{ step }}</li>
+              }
+            </ol>
+            <p class="level-tip">{{ sheet.levelUpTip }}</p>
+          </ion-card-content>
+        </ion-card>
+
+        <ion-card class="sheet-card">
+          <ion-card-header>
+            <ion-card-title>Saga de Otto</ion-card-title>
+            <ion-card-subtitle>{{ sheet.sagaPrompt }}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-textarea
+              fill="outline"
+              autoGrow="true"
+              rows="5"
+              placeholder="Escreva a história, segredos e acontecimentos marcantes de Otto..."
+              aria-label="Saga de Otto"
+              [value]="state().sagaNotes"
+              (ionInput)="onSagaNotesChange($event)"
+            ></ion-textarea>
+          </ion-card-content>
+        </ion-card>
+      </section>
+    }
+  </div>
+
+  <ion-toast
+    [isOpen]="toastOpen()"
+    [message]="toastMessage()"
+    [duration]="2600"
+    position="bottom"
+    (didDismiss)="toastOpen.set(false)"
+  ></ion-toast>
+
+  <ion-alert
+    [isOpen]="resetAlertOpen()"
+    header="Restaurar ficha?"
+    message="Isso vai voltar PV, Mana, Sanidade, Ouro, Virotes, Condições e anotações de Otto para o estado inicial da ficha em PDF."
+    [buttons]="resetAlertButtons"
+    (didDismiss)="resetAlertOpen.set(false)"
+  ></ion-alert>
+</ion-content>

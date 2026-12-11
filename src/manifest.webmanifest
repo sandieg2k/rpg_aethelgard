@@ -1,0 +1,26 @@
+{
+  "name": "Aethelgard · RPG Companion",
+  "short_name": "Aethelgard",
+  "description": "Companion de RPG para sessões de Forja RPG: ficha de Otto Dedo-Duro, consulta da classe Sacerdote e notas da campanha.",
+  "theme_color": "#b08a3e",
+  "background_color": "#1b1815",
+  "display": "standalone",
+  "orientation": "portrait",
+  "scope": "./",
+  "start_url": "./",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

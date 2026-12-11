@@ -1,0 +1,928 @@
+:host {
+  --forja-gold: #b08a3e;
+  --forja-gold-soft: rgba(176, 138, 62, 0.16);
+  --forja-crimson: #8b2622;
+  --forja-crimson-soft: rgba(139, 38, 34, 0.14);
+  --forja-surface: var(--ion-card-background, #ffffff);
+  --forja-border: rgba(176, 138, 62, 0.35);
+  --forja-muted: var(--ion-color-medium, #6b7280);
+}
+
+.sheet-header ion-toolbar {
+  --background: var(--ion-toolbar-background);
+  --border-color: var(--forja-border);
+}
+
+.toolbar-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.toolbar-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--forja-gold);
+  font-weight: 700;
+}
+
+.toolbar-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.sheet-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 14px 14px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* HERO */
+.hero-card {
+  background: var(--forja-surface);
+  border: 1.5px solid var(--forja-border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.hero-top {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.portrait-frame {
+  width: 84px;
+  height: 100px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 2px solid var(--forja-gold);
+  overflow: hidden;
+  background: #1f1b16;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.hero-identity {
+  flex: 1;
+  min-width: 0;
+
+  h1 {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+
+    .surname {
+      color: var(--forja-gold);
+      display: inline-block;
+    }
+  }
+}
+
+.hero-subtitle {
+  margin: 4px 0 8px;
+  font-size: 0.84rem;
+  color: var(--forja-muted);
+  font-style: italic;
+}
+
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.meta-chip {
+  margin: 0;
+  height: 24px;
+  font-size: 0.75rem;
+  --background: var(--forja-gold-soft);
+  --color: var(--ion-text-color);
+
+  &.gold {
+    --background: var(--forja-crimson-soft);
+    font-weight: 600;
+  }
+}
+
+.hero-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--forja-border);
+}
+
+.xp-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.xp-value {
+  font-weight: 700;
+  font-size: 0.92rem;
+  min-width: 48px;
+  text-align: center;
+}
+
+.rest-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rest-btn {
+  --border-color: var(--forja-gold);
+  --color: var(--forja-gold);
+  font-weight: 600;
+
+  &.long {
+    --background: var(--forja-gold);
+    --color: #ffffff;
+  }
+}
+
+.oath-banner {
+  background: var(--forja-gold-soft);
+  border-left: 3px solid var(--forja-gold);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &.broken {
+    background: var(--forja-crimson-soft);
+    border-left-color: var(--forja-crimson);
+  }
+}
+
+.oath-title {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--forja-gold);
+}
+
+.oath-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.oath-warning {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--forja-crimson);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* VITALS */
+.vitals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+
+  @media (min-width: 720px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.vital-card {
+  background: var(--forja-surface);
+  border: 1.5px solid var(--forja-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+
+  &.hp {
+    border-top: 3px solid var(--forja-crimson);
+  }
+
+  &.hp.critical {
+    background: var(--forja-crimson-soft);
+  }
+
+  &.mana {
+    border-top: 3px solid #3b6ea5;
+  }
+
+  &.sanity {
+    border-top: 3px solid var(--forja-gold);
+  }
+
+  &.stats-summary {
+    border-top: 3px solid #4a5568;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    gap: 4px;
+    padding: 8px;
+  }
+}
+
+.vital-header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--forja-muted);
+
+  ion-icon {
+    font-size: 0.95rem;
+    color: var(--forja-gold);
+  }
+}
+
+.vital-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.vital-number {
+  text-align: center;
+  line-height: 1;
+
+  strong {
+    font-size: 1.55rem;
+    font-weight: 800;
+  }
+
+  span {
+    font-size: 0.9rem;
+    color: var(--forja-muted);
+    margin-left: 2px;
+  }
+}
+
+.vital-btn,
+.step-btn {
+  border: 1px solid var(--forja-border);
+  background: var(--forja-gold-soft);
+  color: var(--ion-text-color);
+  border-radius: 8px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+.extra-mana-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--forja-muted);
+  border-top: 1px dashed var(--forja-border);
+  padding-top: 6px;
+}
+
+.mini-step-btn {
+  border: 1px solid var(--forja-border);
+  background: transparent;
+  color: var(--ion-text-color);
+  border-radius: 6px;
+  width: 22px;
+  height: 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.stat-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  .stat-pill-label {
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--forja-gold);
+  }
+
+  strong {
+    font-size: 1.35rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  small {
+    font-size: 0.64rem;
+    color: var(--forja-muted);
+    line-height: 1.1;
+  }
+}
+
+/* SEGMENT */
+.sheet-segment {
+  --background: var(--forja-surface);
+  border: 1px solid var(--forja-border);
+  border-radius: 12px;
+  padding: 4px;
+
+  ion-segment-button {
+    --indicator-color: var(--forja-gold);
+    --color-checked: #ffffff;
+    min-height: 44px;
+    font-size: 0.78rem;
+  }
+}
+
+.tab-badge {
+  margin-left: 4px;
+  font-size: 0.65rem;
+  vertical-align: middle;
+}
+
+/* SECTIONS & CARDS */
+.tab-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-heading {
+  margin: 4px 0 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--forja-gold);
+}
+
+.sub-heading {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--forja-gold);
+}
+
+.sheet-card {
+  margin: 0;
+  border: 1px solid var(--forja-border);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+/* ATTRIBUTES */
+.attributes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.attr-shield {
+  background: var(--forja-surface);
+  border: 2px solid var(--forja-border);
+  border-radius: 12px 12px 24px 24px;
+  padding: 10px 6px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+
+  &.primary {
+    border-color: var(--forja-crimson);
+    background: var(--forja-crimson-soft);
+  }
+}
+
+.attr-name {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--forja-muted);
+}
+
+.attr-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.attr-mod {
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--forja-border);
+  background: var(--forja-gold-soft);
+}
+
+.primary-tag {
+  margin-top: 2px;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: var(--forja-gold);
+  color: #ffffff;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* WEAPONS */
+.weapons-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+
+  @media (min-width: 680px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.weapon-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.weapon-badges {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.attack-badge,
+.damage-badge {
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+
+.attack-badge {
+  background: var(--forja-gold-soft);
+  border: 1px solid var(--forja-gold);
+}
+
+.damage-badge {
+  background: var(--forja-crimson);
+  color: #ffffff;
+}
+
+.weapon-notes {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--forja-muted);
+}
+
+.ammo-bar {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--forja-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.inline-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* TRAITS */
+.traits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trait-item {
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+/* PRAYERS */
+.divine-rule-banner {
+  background: var(--forja-gold-soft);
+  border: 1px solid var(--forja-border);
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 0.84rem;
+  line-height: 1.4;
+
+  p {
+    margin: 0 0 8px;
+  }
+}
+
+.divine-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 0.82rem;
+}
+
+.prayers-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+
+  @media (min-width: 720px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.prayer-card {
+  display: flex;
+  flex-direction: column;
+
+  &.disabled {
+    opacity: 0.65;
+  }
+}
+
+.prayer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.mana-cost-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--forja-gold);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.prayer-effect {
+  margin: 0 0 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.prayer-scaling {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--forja-muted);
+}
+
+.upgrades-box {
+  border-top: 1px solid var(--forja-border);
+  padding-top: 10px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.upgrades-title {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--forja-crimson);
+}
+
+.upgrade-row ion-checkbox {
+  --size: 18px;
+  align-items: flex-start;
+}
+
+.upgrade-text {
+  white-space: normal;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.cast-btn {
+  --background: var(--forja-gold);
+  --color: #ffffff;
+  font-weight: 700;
+}
+
+/* DEITY */
+.deity-divider {
+  height: 1px;
+  background: var(--forja-border);
+  margin: 12px 0;
+}
+
+.oath-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.88rem;
+}
+
+.oath-toggle-box {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--forja-border);
+  background: var(--forja-gold-soft);
+
+  &.broken {
+    background: var(--forja-crimson-soft);
+    border-color: var(--forja-crimson);
+  }
+
+  p {
+    margin: 8px 0 0;
+    font-size: 0.82rem;
+    color: var(--forja-muted);
+  }
+}
+
+.future-power {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 10px;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.level-badge {
+  background: var(--forja-gold);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+/* EM JOGO */
+.inspiration-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.inspiration-orb {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--forja-gold);
+  background: transparent;
+  color: var(--forja-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  cursor: pointer;
+
+  &.filled {
+    background: var(--forja-gold);
+    color: #ffffff;
+  }
+}
+
+.exhaustion-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+
+  @media (min-width: 600px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.exhaustion-pill {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1.5px solid var(--forja-border);
+  background: transparent;
+  color: var(--ion-text-color);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+
+  &.active {
+    background: var(--forja-gold);
+    border-color: var(--forja-gold);
+    color: #ffffff;
+  }
+
+  &.active.lethal {
+    background: var(--forja-crimson);
+    border-color: var(--forja-crimson);
+  }
+}
+
+.dying-card {
+  border-color: var(--forja-crimson);
+  background: var(--forja-crimson-soft);
+}
+
+.dying-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.dying-info {
+  h3 {
+    margin: 0 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 1rem;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--forja-muted);
+  }
+}
+
+.conditions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+
+  @media (min-width: 600px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.condition-item {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--forja-border);
+
+  &.active {
+    background: var(--forja-crimson-soft);
+    border-color: var(--forja-crimson);
+  }
+}
+
+.rule-text {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+/* EQUIPAMENTO */
+.gold-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.gold-hint {
+  margin: 2px 0 0;
+  font-size: 0.78rem;
+  color: var(--forja-muted);
+}
+
+.gold-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.gold-amount {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--forja-gold);
+  min-width: 68px;
+  text-align: center;
+}
+
+.inventory-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inventory-slot-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.slot-index {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--forja-gold-soft);
+  color: var(--forja-gold);
+  font-weight: 800;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kit-note {
+  margin: 12px 0 0;
+  font-size: 0.82rem;
+  color: var(--forja-muted);
+  line-height: 1.4;
+}
+
+/* PERSONAGEM */
+.mini-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--forja-gold);
+  margin-bottom: 4px;
+}
+
+.char-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+
+  @media (min-width: 600px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+}
+
+.level-up-list {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.level-tip {
+  margin: 0;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--forja-muted);
+}

@@ -1,0 +1,273 @@
+<ion-header class="class-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button autoHide="false" aria-label="Abrir menu de navegação"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      <div class="toolbar-title">
+        <span class="toolbar-eyebrow">FORJA RPG · CONSULTA DE CLASSE</span>
+        <span class="toolbar-name">{{ classData.name }}</span>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="class-content">
+  <div class="class-container">
+    <!-- HERO DA CLASSE -->
+    <section class="hero-card">
+      <div class="hero-top">
+        <div class="class-art-frame">
+          <img
+            [src]="classData.artworkUrl"
+            alt="Ilustração da classe Sacerdote"
+          />
+        </div>
+        <div class="hero-info">
+          <span class="class-badge">{{ classData.badge }}</span>
+          <h1>{{ classData.name }}</h1>
+          <p class="epigraph">{{ classData.epigraph }}</p>
+        </div>
+      </div>
+
+      <div class="key-numbers-grid">
+        <div class="key-number-box">
+          <strong>{{ classData.hitDie }}</strong>
+          <span>Dado de vida</span>
+        </div>
+        <div class="key-number-box">
+          <strong>{{ classData.initialAbilities }}</strong>
+          <span>Hab. iniciais</span>
+        </div>
+        <div class="key-number-box">
+          <strong>{{ classData.manaPerLevel }}</strong>
+          <span>Mana / nível</span>
+        </div>
+        <div class="key-number-box">
+          <strong>{{ classData.doubleAdvanceLevels }}</strong>
+          <span>2 avanços</span>
+        </div>
+      </div>
+
+      <div class="proficiencies-box">
+        <div><strong>Atributo principal:</strong> {{ classData.primaryAttribute }}</div>
+        <div><strong>Armas:</strong> {{ classData.weapons }}</div>
+        <div><strong>Armaduras:</strong> {{ classData.armor }}</div>
+      </div>
+    </section>
+
+    <!-- NAVEGAÇÃO POR ABAS -->
+    <ion-segment
+      [value]="activeTab()"
+      class="class-segment"
+      (ionChange)="onTabChange($event)"
+    >
+      <ion-segment-button value="geral">
+        <ion-icon name="book-outline"></ion-icon>
+        <ion-label>Visão Geral</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="progressao">
+        <ion-icon name="trending-up-outline"></ion-icon>
+        <ion-label>Progressão</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="habilidades">
+        <ion-icon name="sparkles-outline"></ion-icon>
+        <ion-label>Habilidades (20)</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+
+    <!-- ABA 1: VISÃO GERAL -->
+    @if (activeTab() === 'geral') {
+      <section class="tab-section">
+        <h2 class="section-heading">✦ Características da Classe</h2>
+        <ion-card class="ref-card">
+          <ion-card-content class="features-list">
+            @for (feature of classData.features; track feature.term) {
+              <div class="feature-item">
+                <strong>{{ feature.term }}.</strong> {{ feature.text }}
+              </div>
+            }
+          </ion-card-content>
+        </ion-card>
+
+        <h2 class="section-heading">✦ Avanços do Sacerdote</h2>
+        <ion-card class="ref-card">
+          <ion-card-header>
+            <ion-card-title>Ao subir de nível</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ol class="rules-list">
+              @for (rule of classData.levelUpRules; track rule) {
+                <li>{{ rule }}</li>
+              }
+            </ol>
+
+            <div class="advances-grid">
+              @for (adv of classData.advances; track adv.name) {
+                <div class="advance-item">
+                  <strong>{{ adv.name }}</strong>
+                  <p>{{ adv.effect }}</p>
+                </div>
+              }
+            </div>
+
+            <p class="note-callout">{{ classData.constitutionNote }}</p>
+          </ion-card-content>
+        </ion-card>
+      </section>
+    }
+
+    <!-- ABA 2: PROGRESSÃO -->
+    @if (activeTab() === 'progressao') {
+      <section class="tab-section">
+        <h2 class="section-heading">✦ Tabela de Progressão (Níveis 1–10)</h2>
+        <ion-card class="ref-card">
+          <ion-card-content class="table-wrapper">
+            <table class="progression-table">
+              <thead>
+                <tr>
+                  <th>Nv.</th>
+                  <th>XP</th>
+                  <th>PV</th>
+                  <th>Mana máx.</th>
+                  <th>Extra</th>
+                  <th>Avanços</th>
+                  <th>Especial</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (row of classData.progression; track row.level) {
+                  <tr
+                    [class.current-level]="row.level === currentOttoLevel"
+                    [class.double-advance]="row.isDoubleAdvance"
+                  >
+                    <td>
+                      <strong>{{ row.level }}</strong>
+                      @if (row.level === currentOttoLevel) {
+                        <ion-badge class="current-badge">Atual</ion-badge>
+                      }
+                    </td>
+                    <td>{{ row.xpToNext }}</td>
+                    <td>{{ row.hp }}</td>
+                    <td>{{ row.maxMana }}</td>
+                    <td>{{ row.maxExtraMana }}</td>
+                    <td>
+                      @if (row.isDoubleAdvance) {
+                        <strong class="highlight-text">{{ row.advances }}</strong>
+                      } @else {
+                        {{ row.advances }}
+                      }
+                    </td>
+                    <td>{{ row.special }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </ion-card-content>
+        </ion-card>
+
+        <p class="note-callout">{{ classData.manaNote }}</p>
+      </section>
+    }
+
+    <!-- ABA 3: HABILIDADES -->
+    @if (activeTab() === 'habilidades') {
+      <section class="tab-section">
+        <div class="abilities-intro">
+          <p>{{ classData.abilitiesIntro }}</p>
+        </div>
+
+        <div class="abilities-toolbar">
+          <ion-searchbar
+            class="ability-searchbar"
+            placeholder="Procurar habilidade, efeito ou melhoria..."
+            [value]="abilitySearch()"
+            [debounce]="150"
+            (ionInput)="onAbilitySearch($event)"
+            (ionClear)="abilitySearch.set('')"
+          ></ion-searchbar>
+
+          <ion-button
+            size="small"
+            class="roll-d20-btn"
+            (click)="rollD20Ability()"
+          >
+            <ion-icon slot="start" name="dice-outline"></ion-icon>
+            Rolar d20
+          </ion-button>
+        </div>
+
+        <div class="cost-filter-row" role="group" aria-label="Filtrar por custo de Mana">
+          @for (opt of costFilterOptions; track opt.value) {
+            <ion-chip
+              class="filter-chip"
+              [class.active]="costFilter() === opt.value"
+              (click)="setCostFilter(opt.value)"
+            >
+              <ion-label>{{ opt.label }}</ion-label>
+            </ion-chip>
+          }
+        </div>
+
+        @if (filteredAbilities().length === 0) {
+          <div class="empty-abilities">
+            <p>Nenhuma habilidade encontrada com esses filtros.</p>
+          </div>
+        } @else {
+          <div class="abilities-list">
+            @for (hab of filteredAbilities(); track hab.number) {
+              <ion-card
+                [id]="'class-hab-' + hab.number"
+                class="ref-card ability-card"
+                [class.known]="hab.knownByOtto"
+                [class.rolled]="rolledAbilityNumber() === hab.number"
+              >
+                <ion-card-header>
+                  <div class="ability-header">
+                    <div class="ability-title-group">
+                      <span class="ability-num">{{ hab.number }}</span>
+                      <div>
+                        <ion-card-title>{{ hab.name }}</ion-card-title>
+                        @if (hab.knownByOtto) {
+                          <ion-card-subtitle class="known-label">
+                            <ion-icon name="checkmark-circle-outline"></ion-icon>
+                            Conhecida por Otto
+                          </ion-card-subtitle>
+                        }
+                      </div>
+                    </div>
+                    <span
+                      class="ability-cost-badge"
+                      [class.passive]="hab.costFilter === 'passiva'"
+                    >
+                      {{ hab.cost }}
+                    </span>
+                  </div>
+                </ion-card-header>
+                <ion-card-content>
+                  <p class="ability-effect">{{ hab.effect }}</p>
+                  <div class="ability-upgrades">
+                    <span class="upgrades-label">Melhorias ({{ hab.upgradeCostNote }})</span>
+                    <ol>
+                      @for (up of hab.upgrades; track up.name) {
+                        <li><strong>{{ up.name }}:</strong> {{ up.description }}</li>
+                      }
+                    </ol>
+                  </div>
+                </ion-card-content>
+              </ion-card>
+            }
+          </div>
+        }
+      </section>
+    }
+  </div>
+
+  <ion-toast
+    [isOpen]="toastOpen()"
+    [message]="toastMessage()"
+    [duration]="2600"
+    position="bottom"
+    (didDismiss)="toastOpen.set(false)"
+  ></ion-toast>
+</ion-content>

@@ -1,0 +1,28 @@
+// Tema Aethelgard · Forja RPG
+:root {
+  --ion-color-primary: #b08a3e;
+  --ion-color-primary-rgb: 176, 138, 62;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #9b7937;
+  --ion-color-primary-tint: #b89651;
+
+  --ion-color-danger: #8b2622;
+  --ion-color-danger-rgb: 139, 38, 34;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #7a211e;
+  --ion-color-danger-tint: #973c38;
+
+  --ion-background-color: #f7f4ec;
+  --ion-card-background: #ffffff;
+  --ion-toolbar-background: #f2ede0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-background-color: #161412;
+    --ion-card-background: #201d19;
+    --ion-toolbar-background: #1b1815;
+  }
+}

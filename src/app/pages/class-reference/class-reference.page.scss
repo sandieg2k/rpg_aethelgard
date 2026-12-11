@@ -1,0 +1,467 @@
+:host {
+  --forja-gold: #b08a3e;
+  --forja-gold-soft: rgba(176, 138, 62, 0.16);
+  --forja-crimson: #8b2622;
+  --forja-crimson-soft: rgba(139, 38, 34, 0.14);
+  --forja-surface: var(--ion-card-background, #ffffff);
+  --forja-border: rgba(176, 138, 62, 0.35);
+  --forja-muted: var(--ion-color-medium, #6b7280);
+}
+
+.class-header ion-toolbar {
+  --background: var(--ion-toolbar-background);
+  --border-color: var(--forja-border);
+}
+
+.toolbar-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.toolbar-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: var(--forja-gold);
+  font-weight: 700;
+}
+
+.toolbar-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.class-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 14px 14px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* HERO */
+.hero-card {
+  background: var(--forja-surface);
+  border: 1.5px solid var(--forja-border);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.hero-top {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.class-art-frame {
+  width: 88px;
+  height: 106px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 2px solid var(--forja-gold);
+  overflow: hidden;
+  background: #1f1b16;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+.hero-info {
+  flex: 1;
+  min-width: 0;
+
+  h1 {
+    margin: 4px 0 6px;
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+}
+
+.class-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--forja-gold-soft);
+  color: var(--forja-gold);
+}
+
+.epigraph {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--forja-muted);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.key-numbers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+
+  @media (min-width: 600px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.key-number-box {
+  background: var(--forja-gold-soft);
+  border: 1px solid var(--forja-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  strong {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--forja-gold);
+  }
+
+  span {
+    font-size: 0.72rem;
+    color: var(--forja-muted);
+    font-weight: 600;
+  }
+}
+
+.proficiencies-box {
+  border-top: 1px solid var(--forja-border);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+/* SEGMENT */
+.class-segment {
+  --background: var(--forja-surface);
+  border: 1px solid var(--forja-border);
+  border-radius: 12px;
+  padding: 4px;
+
+  ion-segment-button {
+    --indicator-color: var(--forja-gold);
+    --color-checked: #ffffff;
+    min-height: 44px;
+    font-size: 0.78rem;
+  }
+}
+
+/* SECTIONS */
+.tab-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-heading {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--forja-gold);
+}
+
+.ref-card {
+  margin: 0;
+  border: 1px solid var(--forja-border);
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+.features-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.feature-item {
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.rules-list {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.advances-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+
+  @media (min-width: 600px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.advance-item {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--forja-border);
+  background: var(--forja-gold-soft);
+
+  strong {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--forja-gold);
+    margin-bottom: 4px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+}
+
+.note-callout {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--forja-gold);
+  background: var(--forja-gold-soft);
+  border-radius: 8px;
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+/* PROGRESSION TABLE */
+.table-wrapper {
+  overflow-x: auto;
+  padding: 8px;
+}
+
+.progression-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  min-width: 560px;
+
+  th,
+  td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--forja-border);
+  }
+
+  th {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--forja-gold);
+    font-weight: 800;
+  }
+
+  tr.double-advance {
+    background: var(--forja-gold-soft);
+  }
+
+  tr.current-level {
+    background: var(--forja-crimson-soft);
+  }
+}
+
+.current-badge {
+  margin-left: 4px;
+  --background: var(--forja-crimson);
+  --color: #ffffff;
+  font-size: 0.62rem;
+  vertical-align: middle;
+}
+
+.highlight-text {
+  color: var(--forja-crimson);
+}
+
+/* ABILITIES */
+.abilities-intro {
+  background: var(--forja-gold-soft);
+  border: 1px solid var(--forja-border);
+  border-radius: 12px;
+  padding: 12px;
+
+  p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+}
+
+.abilities-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ability-searchbar {
+  flex: 1;
+  padding: 0;
+  --background: var(--forja-surface);
+  --border-radius: 12px;
+  --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --icon-color: var(--forja-gold);
+}
+
+.roll-d20-btn {
+  --background: var(--forja-gold);
+  --color: #ffffff;
+  font-weight: 700;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.cost-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-chip {
+  margin: 0;
+  height: 28px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  --background: var(--forja-gold-soft);
+  --color: var(--ion-text-color);
+
+  &.active {
+    --background: var(--forja-gold);
+    --color: #ffffff;
+  }
+}
+
+.abilities-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ability-card {
+  &.known {
+    border-left: 4px solid var(--forja-gold);
+  }
+
+  &.rolled {
+    border: 2px solid var(--forja-crimson);
+    box-shadow: 0 0 0 3px var(--forja-crimson-soft);
+  }
+}
+
+.ability-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ability-title-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+
+  ion-card-title {
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+}
+
+.ability-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--forja-gold-soft);
+  color: var(--forja-gold);
+  font-weight: 800;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.known-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  color: var(--forja-gold);
+  font-weight: 700;
+  font-size: 0.76rem;
+}
+
+.ability-cost-badge {
+  background: var(--forja-gold);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.76rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+
+  &.passive {
+    background: var(--forja-crimson);
+  }
+}
+
+.ability-effect {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.ability-upgrades {
+  border-top: 1px dashed var(--forja-border);
+  padding-top: 8px;
+
+  ol {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.84rem;
+    line-height: 1.4;
+  }
+}
+
+.upgrades-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--forja-crimson);
+}
+
+.empty-abilities {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--forja-muted);
+}

@@ -1,0 +1,275 @@
+<ion-header class="notes-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button autoHide="false" aria-label="Abrir menu de navegação"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>
+      <div class="toolbar-title">
+        <span class="toolbar-eyebrow">FORJA RPG · AETHELGARD</span>
+        <span class="toolbar-name">Notas da Campanha</span>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="notes-content">
+  <div class="notes-container">
+    @if (notes().length > 0) {
+      <section class="filters-panel" aria-label="Filtros de notas">
+        <ion-searchbar
+          class="notes-searchbar"
+          placeholder="Buscar em título e anotações..."
+          [value]="searchQuery()"
+          [debounce]="150"
+          (ionInput)="onSearchInput($event)"
+          (ionClear)="searchQuery.set('')"
+        ></ion-searchbar>
+
+        @if (availableCategories().length > 0) {
+          <div class="category-filter-row" role="group" aria-label="Filtrar por categoria">
+            <ion-chip
+              class="filter-chip"
+              [class.active]="selectedCategory() === ''"
+              (click)="selectedCategory.set('')"
+            >
+              <ion-label>Todas</ion-label>
+            </ion-chip>
+            @for (cat of availableCategories(); track cat) {
+              <ion-chip
+                class="filter-chip"
+                [class.active]="selectedCategory() === cat"
+                (click)="selectCategoryFilter(cat)"
+              >
+                <ion-label>{{ cat }}</ion-label>
+              </ion-chip>
+            }
+          </div>
+        }
+      </section>
+    }
+
+    @if (notes().length === 0) {
+      <div class="empty-state">
+        <ion-icon name="document-text-outline"></ion-icon>
+        <h2>Nenhuma nota ainda</h2>
+        <p>Toque no botão <strong>+</strong> para registrar pistas, NPCs e acontecimentos da sessão.</p>
+      </div>
+    } @else if (filteredNotes().length === 0) {
+      <div class="empty-state">
+        <ion-icon name="document-text-outline"></ion-icon>
+        <h2>Nenhuma nota encontrada</h2>
+        <p>Tente outro termo de busca ou altere a categoria selecionada.</p>
+        <ion-button fill="outline" size="small" class="clear-filters-btn" (click)="clearFilters()">
+          Limpar filtros
+        </ion-button>
+      </div>
+    } @else {
+      @if (isFiltered()) {
+        <p class="reorder-hint">
+          Mostrando {{ filteredNotes().length }} de {{ notes().length }} notas. Limpe os filtros para reordenar os cards.
+        </p>
+      } @else {
+        <p class="reorder-hint">
+          Arraste pelo ícone <ion-icon name="reorder-three-outline"></ion-icon> para reorganizar os cards.
+        </p>
+      }
+
+      <ion-reorder-group [disabled]="isFiltered()" (ionItemReorder)="handleReorder($event)">
+        @for (note of filteredNotes(); track note.id) {
+          <div class="note-reorder-wrapper">
+            <ion-card class="note-card">
+              <ion-card-header>
+                <div class="note-card-top">
+                  <div class="note-title-group">
+                    @if (!isFiltered()) {
+                      <ion-reorder class="drag-handle" aria-label="Arrastar para reordenar nota">
+                        <ion-icon name="reorder-three-outline"></ion-icon>
+                      </ion-reorder>
+                    }
+                    <div class="note-title-stack">
+                      <ion-card-title>{{ note.title }}</ion-card-title>
+                      @if (note.tag) {
+                        <ion-chip class="note-tag-chip">
+                          <ion-label>{{ note.tag }}</ion-label>
+                        </ion-chip>
+                      }
+                    </div>
+                  </div>
+                  <div class="note-actions">
+                    <ion-button
+                      fill="clear"
+                      size="small"
+                      aria-label="Editar nota"
+                      (click)="openEditNoteModal(note)"
+                    >
+                      <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+                    </ion-button>
+                    <ion-button
+                      fill="clear"
+                      size="small"
+                      color="danger"
+                      aria-label="Excluir nota"
+                      (click)="confirmDelete(note.id)"
+                    >
+                      <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+                    </ion-button>
+                  </div>
+                </div>
+              </ion-card-header>
+              @if (note.content) {
+                <ion-card-content>
+                  <p class="note-body">{{ note.content }}</p>
+                </ion-card-content>
+              }
+            </ion-card>
+          </div>
+        }
+      </ion-reorder-group>
+    }
+  </div>
+
+  <!-- INPUT OCULTO PARA IMPORTAR JSON -->
+  <input
+    #importFileInput
+    type="file"
+    accept="application/json,.json"
+    class="hidden-file-input"
+    aria-label="Selecionar arquivo JSON de notas"
+    (change)="onImportFileSelected($event)"
+  />
+
+  <!-- FABS: IMPORTAR, EXPORTAR E ADICIONAR NOTA -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end" class="notes-fab-stack">
+    <ion-fab-button
+      size="small"
+      class="secondary-fab"
+      title="Importar JSON"
+      aria-label="Importar notas de arquivo JSON"
+      (click)="triggerImport(importFileInput)"
+    >
+      <ion-icon name="cloud-upload-outline"></ion-icon>
+    </ion-fab-button>
+
+    <ion-fab-button
+      size="small"
+      class="secondary-fab"
+      title="Exportar JSON"
+      aria-label="Exportar notas em arquivo JSON"
+      (click)="exportNotes()"
+    >
+      <ion-icon name="cloud-download-outline"></ion-icon>
+    </ion-fab-button>
+
+    <ion-fab-button
+      class="add-note-fab"
+      title="Nova nota"
+      aria-label="Adicionar nova nota"
+      (click)="openNewNoteModal()"
+    >
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <!-- POPUP (MODAL) DE CRIAÇÃO / EDIÇÃO DE NOTA -->
+  <ion-modal
+    [isOpen]="modalOpen()"
+    class="note-popup-modal"
+    (didDismiss)="closeModal()"
+  >
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>{{ editingNoteId() ? 'Editar Nota' : 'Nova Nota' }}</ion-title>
+          <ion-buttons slot="end">
+            <ion-button fill="clear" aria-label="Fechar popup" (click)="closeModal()">
+              <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+            </ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <div class="modal-form">
+          <ion-input
+            label="Título"
+            labelPlacement="stacked"
+            fill="outline"
+            placeholder="Ex.: Taverna do Javali Dourado"
+            [value]="formTitle()"
+            (ionInput)="onTitleInput($event)"
+          ></ion-input>
+
+          <div class="tag-picker">
+            <span class="tag-picker-label">Categoria (opcional)</span>
+            <div class="suggested-tags">
+              @for (tag of suggestedTags; track tag) {
+                <ion-chip
+                  class="tag-option"
+                  [class.selected]="formTag() === tag"
+                  (click)="selectSuggestedTag(tag)"
+                >
+                  <ion-label>{{ tag }}</ion-label>
+                </ion-chip>
+              }
+            </div>
+            <ion-input
+              fill="outline"
+              placeholder="Ou digite uma categoria personalizada"
+              aria-label="Categoria personalizada"
+              [value]="formTag()"
+              (ionInput)="onTagInput($event)"
+            ></ion-input>
+          </div>
+
+          <ion-textarea
+            label="Anotação"
+            labelPlacement="stacked"
+            fill="outline"
+            autoGrow="true"
+            rows="6"
+            placeholder="Escreva os detalhes, pistas, nomes de NPCs ou acontecimentos..."
+            [value]="formContent()"
+            (ionInput)="onContentInput($event)"
+          ></ion-textarea>
+
+          <div class="modal-actions">
+            <ion-button fill="outline" color="medium" (click)="closeModal()">
+              Cancelar
+            </ion-button>
+            <ion-button class="save-note-btn" (click)="saveNote()">
+              {{ editingNoteId() ? 'Salvar alterações' : 'Adicionar nota' }}
+            </ion-button>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+  <ion-alert
+    [isOpen]="deleteTargetId() !== null"
+    header="Excluir nota?"
+    message="Esta ação não pode ser desfeita."
+    [buttons]="deleteAlertButtons"
+    (didDismiss)="deleteTargetId.set(null)"
+  ></ion-alert>
+
+  <ion-alert
+    [isOpen]="pendingImportNotes() !== null"
+    header="Importar notas"
+    [message]="
+      'Encontradas ' +
+      (pendingImportNotes()?.length ?? 0) +
+      ' nota(s) no JSON. Deseja mesclar com as atuais ou substituir tudo?'
+    "
+    [buttons]="importAlertButtons"
+    (didDismiss)="pendingImportNotes.set(null)"
+  ></ion-alert>
+
+  <ion-toast
+    [isOpen]="toastOpen()"
+    [message]="toastMessage()"
+    [duration]="2200"
+    position="bottom"
+    (didDismiss)="toastOpen.set(false)"
+  ></ion-toast>
+</ion-content>
